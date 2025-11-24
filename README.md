@@ -1,94 +1,84 @@
-# Fires-From-Space-Capstone-Project
-This project analyzes MODIS and VIIRS satellite fire detections during Australia’s 2019 bushfire season (Aug 1 – Sept 1, 2019). The goal is to understand where, when, and how intensely fires occurred using spatial and temporal analysis.
-📌 Overview
-This project analyzes the 2019 Australia bushfire season, focusing on satellite-detected fire hotspots from MODIS and VIIRS sensors. The goal is to identify spatial and temporal patterns, evaluate fire intensity, and provide insights for environmental researchers, policymakers, and emergency responders.
-The project combines Python, Excel, Tableau, and presentation materials to deliver an end-to-end data analytics workflow.
-🎯 Objectives
-Identify geographic distributions of detected fire hotspots
-Analyze temporal trends (daily & weekly fire activity)
-Evaluate fire intensity indicators such as brightness and FRP
-Compare MODIS vs. VIIRS sensor activity
-Generate actionable insights and recommendations
-📁 Project Structure
-Fires-From-Space/
-│
-├── data/
-│   ├── Shaikha_Alawadhi-Fires From Space-Excel.xlsx      # Excel data preparation
-│   ├── *.csv                                              # Cleaned or transformed data (optional)
-│
-├── notebooks/
-│   └── Shaikha_Alawadhi-Fires From Space-Python.ipynb     # Python analysis & visualizations
-│
-├── tableau/
-│   └── Shaikha_Alawadhi-Fires From Space-Tableau.twb      # Tableau dashboard
-│
-├── presentation/
-│   └── Shaikha_Alawadhi-Fires From Space-Presentation.pdf # Final slides
-│
-└── README.md                                               # Project documentation
-🛠 Tools & Technologies
-Python
+## 📌 Overview
+This project analyzes MODIS and VIIRS satellite fire detections during Australia’s 2019 bushfire season (Aug 1 – Sept 1, 2019).  
+The objective is to understand where, when, and how intensely fires occurred through spatial and temporal analysis.
+
+The project combines:
+- Python (data cleaning, EDA, trend analysis)
+- Excel (data preparation)
+- Tableau (interactive dashboards, hotspot mapping)
+- Presentation slides summarizing findings
+## 🎯 Objectives
+- Identify geographic distributions of detected fire hotspots  
+- Analyze temporal trends (daily and weekly fire activity)  
+- Evaluate fire intensity indicators such as brightness and FRP  
+- Compare MODIS vs. VIIRS sensor activity  
+- Generate actionable insights and recommendations  
+## 🛠 Tools & Technologies
+
+### 🐍 **Python**
 Used for:
-Data cleaning and preprocessing
-Time-series analysis
-Exploratory data analysis (EDA)
-Plotting trends and comparing MODIS vs VIIRS
-Excel — Shaikha_Alawadhi-Fires From Space-Excel.xlsx
+- Data cleaning and preprocessing  
+- Time-series analysis  
+- Exploratory data analysis (EDA)  
+- Plotting trends and comparing MODIS vs VIIRS  
+
+### 📑 **Excel**  
 Used for:
-Initial data filtering
-Column validation
-Calculating summaries and preparing values before Python/Tableau
-Tableau
+- Initial data filtering  
+- Column validation  
+- Calculating summaries prior to Python/Tableau workflows  
+
+### 📊 **Tableau**
 Used to build:
-Spatial hotspot maps
-FRP (Fire Radiative Power) intensity charts
-MODIS vs. VIIRS comparison visuals
-A full interactive dashboard
-Presentation (PDF)
-A clean, professional summary of findings, methodology, and recommendations.
-📊 Dataset Columns Explained
-Key columns from MODIS/VIIRS satellite data include:
-latitude, longitude – Fire hotspot location
-brightness – Fire temperature indicator
-scan, track – Pixel size and satellite scan geometry
-acq_date, acq_time – Timestamp of detection
-satellite – Terra / Aqua (for MODIS)
-instrument – MODIS or VIIRS
-confidence – h (high), n (nominal), l (low)
-bright_t31 – Background temperature
-frp – Fire Radiative Power (fire strength)
-daynight – D or N
-type – Fire classification
-🌍 MODIS & VIIRS Algorithm Summary
-MODIS detects thermal anomalies using 4 µm (Band 21/22) and 11 µm (Band 31) infrared bands
-VIIRS provides higher-resolution environmental monitoring
-Fire detection is based on temperature differences and surrounding pixel validation
-Confidence levels:
-80–100: High
-50–79: Nominal
-0–49: Low
-🚀 Installation & Usage
-1. Clone the repository
-git clone https://github.com/yourusername/Fires-From-Space.git
-cd Fires-From-Space
-2. Install Python dependencies
-pip install -r requirements.txt
-3. Open the Jupyter Notebook
-jupyter notebook notebooks/
-4. Open Tableau Dashboard
-Load the .twb file using Tableau Desktop.
-📈 Insights & Key Findings
-Early-season hotspot clusters can help forecast major fires
-FRP values identify high-intensity zones requiring priority response
-VIIRS provided more frequent detections due to its revisit cycle
-Daily monitoring improves emergency planning and ecological recovery strategies
-🔧 Future Enhancements
-Integrate machine learning fire-risk prediction
-Automate satellite data ingestion
-Build a live web dashboard with hourly updates
-📜 License
-This project is released under the MIT License.
-🙌 Acknowledgements
-NASA FIRMS Fire Data
-MODIS & VIIRS satellite teams
-Data analytics tools: Python, Excel, Tableau
+- Spatial hotspot maps  
+- FRP (Fire Radiative Power) intensity charts  
+- MODIS vs. VIIRS comparison visuals  
+- A full interactive dashboard  
+
+### 🎤 **Presentation (PDF)**
+Provides a clean summary of:
+- Methodology  
+- Key findings  
+- Insights and recommendations  
+
+## 📊 Dataset Columns Explained
+
+<details>
+<summary><strong>Click to expand dataset column definitions</strong></summary>
+
+### 🌍 **Geospatial**
+- **latitude** — Fire hotspot latitude  
+- **longitude** — Fire hotspot longitude  
+
+### 🔥 **Thermal Characteristics**
+- **brightness** — Fire temperature indicator  
+- **bright_t31** — Background temperature  
+- **frp** — Fire Radiative Power (fire strength)  
+
+### 🛰 **Satellite & Sensor Metadata**
+- **satellite** — Terra / Aqua (MODIS)  
+- **instrument** — MODIS or VIIRS  
+- **scan, track** — Pixel size and scan geometry  
+
+### ⏱ **Time Information**
+- **acq_date** — Date of detection  
+- **acq_time** — Time of detection  
+- **daynight** — Detection during Day (D) or Night (N)  
+
+### ⚠️ **Classification & Quality**
+- **confidence** — Detection confidence (high/nominal/low)  
+- **type** — Fire classification label  
+
+</details>
+## 🌍 MODIS vs. VIIRS Algorithm Summary
+
+| Feature / Method                     | **MODIS**                                                | **VIIRS**                                                  |
+|--------------------------------------|-----------------------------------------------------------|------------------------------------------------------------|
+| **Primary Purpose**                  | Thermal anomaly detection                                | High-resolution environmental monitoring                   |
+| **Key Bands Used**                   | 4 µm (Band 21/22), 11 µm (Band 31)                       | Multiple infrared bands with finer spatial detail          |
+| **Spatial Resolution**               | ~1 km                                                     | ~375 m                                                     |
+| **Detection Method**                 | Temperature differences + contextual pixel checks        | Higher-resolution radiometry + enhanced fire detection     |
+| **Confidence Levels**                | Low (0–49), Nominal (50–79), High (80–100)               | Similar scale; often yields more high-confidence points    |
+| **Revisit Frequency**                | 1–2 times per day per satellite                          | More frequent; captures smaller, short-lived fires         |
+| **Strengths**                        | Long time-series history; stable algorithm               | Higher detail; detects smaller fires and nighttime events  |
+| **Limitations**                      | May miss small or low-intensity fires                    | Larger data volume; more sensitive to noise                |
